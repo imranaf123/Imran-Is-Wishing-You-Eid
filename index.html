@@ -1,0 +1,1216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Eid Blessings ✨</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600&family=Noto+Nastaliq+Urdu:wght@400;500;600;700&display=swap');
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --gold: #D4AF37;
+    --gold-light: #F5D67B;
+    --gold-glow: rgba(212, 175, 55, 0.4);
+    --navy: #0a0e27;
+    --navy-light: #141937;
+    --navy-card: rgba(20, 25, 55, 0.6);
+    --white: #f0e6d3;
+    --white-pure: #ffffff;
+    --glass-bg: rgba(255, 255, 255, 0.05);
+    --glass-border: rgba(255, 255, 255, 0.1);
+  }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background: var(--navy);
+    color: var(--white);
+    overflow: hidden;
+    height: 100vh;
+    width: 100vw;
+    position: relative;
+  }
+
+  body.urdu-mode {
+    direction: rtl;
+    font-family: 'Noto Nastaliq Urdu', serif;
+  }
+
+  /* ====== STARS CANVAS ====== */
+  #starsCanvas {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    z-index: 0;
+    pointer-events: none;
+  }
+
+  /* ====== MOON ====== */
+  .moon {
+    position: fixed;
+    top: 8%;
+    right: 10%;
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 35%, #fdf6d8, #f5d67b, #d4af37);
+    box-shadow:
+      0 0 40px rgba(245, 214, 123, 0.4),
+      0 0 80px rgba(245, 214, 123, 0.2),
+      0 0 120px rgba(212, 175, 55, 0.15),
+      inset -15px -10px 30px rgba(180, 140, 20, 0.3);
+    z-index: 1;
+    opacity: 0;
+    transition: opacity 2s ease;
+    animation: moonFloat 6s ease-in-out infinite;
+  }
+
+  .moon.visible { opacity: 1; }
+
+  .moon::after {
+    content: '';
+    position: absolute;
+    top: 15%; left: 20%;
+    width: 25px; height: 25px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.15);
+    filter: blur(3px);
+  }
+
+  .moon::before {
+    content: '';
+    position: absolute;
+    top: 50%; left: 55%;
+    width: 15px; height: 15px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.1);
+    filter: blur(2px);
+  }
+
+  @keyframes moonFloat {
+    0%, 100% { transform: translateY(0) scale(1); }
+    50% { transform: translateY(-12px) scale(1.02); }
+  }
+
+  /* ====== SCREEN SYSTEM ====== */
+  .screen {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    z-index: 10;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.8s ease, visibility 0.8s ease;
+    padding: 20px;
+  }
+
+  .screen.active {
+    opacity: 1;
+    visibility: visible;
+  }
+
+  /* ====== GLASS CARD ====== */
+  .glass-card {
+    background: var(--glass-bg);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid var(--glass-border);
+    border-radius: 24px;
+    padding: 48px 40px;
+    max-width: 520px;
+    width: 100%;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+    animation: cardFloat 5s ease-in-out infinite;
+  }
+
+  .glass-card::before {
+    content: '';
+    position: absolute;
+    top: -1px; left: -1px;
+    right: -1px; bottom: -1px;
+    border-radius: 24px;
+    background: linear-gradient(135deg, rgba(212,175,55,0.2), transparent 50%, rgba(212,175,55,0.1));
+    z-index: -1;
+    pointer-events: none;
+  }
+
+  @keyframes cardFloat {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-6px); }
+  }
+
+  /* ====== LANGUAGE SCREEN ====== */
+  #langScreen .glass-card { animation: cardEntrance 1s ease-out forwards, cardFloat 5s ease-in-out 1s infinite; }
+
+  @keyframes cardEntrance {
+    from { opacity: 0; transform: translateY(40px) scale(0.95); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+  }
+
+  .lang-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem;
+    font-weight: 700;
+    margin-bottom: 12px;
+    background: linear-gradient(135deg, var(--gold), var(--gold-light));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .lang-subtitle {
+    font-size: 0.95rem;
+    color: rgba(240, 230, 211, 0.5);
+    margin-bottom: 36px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+  }
+
+  .lang-buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .lang-btn {
+    background: linear-gradient(135deg, rgba(212,175,55,0.1), rgba(212,175,55,0.05));
+    border: 1px solid rgba(212,175,55,0.3);
+    color: var(--gold-light);
+    padding: 18px 32px;
+    border-radius: 16px;
+    font-size: 1.15rem;
+    cursor: pointer;
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    position: relative;
+    overflow: hidden;
+    font-family: inherit;
+    letter-spacing: 1px;
+  }
+
+  .lang-btn::before {
+    content: '';
+    position: absolute;
+    top: 0; left: -100%;
+    width: 100%; height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(212,175,55,0.15), transparent);
+    transition: left 0.5s ease;
+  }
+
+  .lang-btn:hover {
+    transform: translateY(-3px) scale(1.02);
+    border-color: var(--gold);
+    box-shadow: 0 8px 32px rgba(212,175,55,0.25), 0 0 60px rgba(212,175,55,0.1);
+    background: linear-gradient(135deg, rgba(212,175,55,0.2), rgba(212,175,55,0.1));
+  }
+
+  .lang-btn:hover::before { left: 100%; }
+
+  .lang-btn:active { transform: translateY(-1px) scale(0.98); }
+
+  .lang-btn.selected {
+    border-color: var(--gold);
+    box-shadow: 0 0 30px rgba(212,175,55,0.4), 0 0 60px rgba(212,175,55,0.15);
+    background: linear-gradient(135deg, rgba(212,175,55,0.25), rgba(212,175,55,0.1));
+  }
+
+  .lang-btn .flag { font-size: 1.5rem; margin-right: 12px; }
+
+  /* ====== NAME SCREEN ====== */
+  .name-label {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.7rem;
+    font-weight: 600;
+    margin-bottom: 28px;
+    color: var(--gold-light);
+    line-height: 1.6;
+  }
+
+  body.urdu-mode .name-label {
+    font-family: 'Noto Nastaliq Urdu', serif;
+    font-size: 1.8rem;
+  }
+
+  .name-input-wrap {
+    position: relative;
+    width: 100%;
+    margin-bottom: 24px;
+  }
+
+  .name-input {
+    width: 100%;
+    padding: 16px 20px;
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(212,175,55,0.3);
+    border-radius: 14px;
+    color: var(--white);
+    font-size: 1.1rem;
+    outline: none;
+    transition: all 0.3s ease;
+    font-family: inherit;
+    text-align: center;
+  }
+
+  body.urdu-mode .name-input {
+    font-family: 'Noto Nastaliq Urdu', serif;
+    font-size: 1.2rem;
+    direction: rtl;
+  }
+
+  .name-input::placeholder {
+    color: rgba(240,230,211,0.3);
+  }
+
+  .name-input:focus {
+    border-color: var(--gold);
+    box-shadow: 0 0 20px rgba(212,175,55,0.2);
+    background: rgba(255,255,255,0.08);
+  }
+
+  .submit-btn {
+    background: linear-gradient(135deg, var(--gold), #c49b2f);
+    color: var(--navy);
+    border: none;
+    padding: 14px 36px;
+    border-radius: 14px;
+    font-size: 1.05rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-family: inherit;
+    letter-spacing: 0.5px;
+  }
+
+  body.urdu-mode .submit-btn {
+    font-family: 'Noto Nastaliq Urdu', serif;
+    font-size: 1.1rem;
+  }
+
+  .submit-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(212,175,55,0.35);
+  }
+
+  .submit-btn:active { transform: translateY(0); }
+
+  .submit-btn:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+  }
+
+  .greeting-text {
+    font-size: 1.3rem;
+    color: var(--gold-light);
+    margin-top: 20px;
+    opacity: 0;
+    transform: translateY(10px);
+    transition: all 0.6s ease;
+    line-height: 1.8;
+  }
+
+  body.urdu-mode .greeting-text {
+    font-family: 'Noto Nastaliq Urdu', serif;
+    font-size: 1.4rem;
+  }
+
+  .greeting-text.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* ====== START SCREEN ====== */
+  .start-btn {
+    background: linear-gradient(135deg, var(--gold), #c49b2f);
+    color: var(--navy);
+    border: none;
+    padding: 20px 48px;
+    border-radius: 50px;
+    font-size: 1.2rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.4s ease;
+    font-family: 'Playfair Display', serif;
+    letter-spacing: 1px;
+    position: relative;
+    overflow: hidden;
+    animation: pulseGlow 2s ease-in-out infinite;
+  }
+
+  body.urdu-mode .start-btn {
+    font-family: 'Noto Nastaliq Urdu', serif;
+    font-size: 1.3rem;
+  }
+
+  @keyframes pulseGlow {
+    0%, 100% { box-shadow: 0 0 20px rgba(212,175,55,0.3); }
+    50% { box-shadow: 0 0 40px rgba(212,175,55,0.5), 0 0 80px rgba(212,175,55,0.2); }
+  }
+
+  .start-btn:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 50px rgba(212,175,55,0.5);
+  }
+
+  .start-crescent {
+    font-size: 4rem;
+    margin-bottom: 30px;
+    display: block;
+    animation: crescentSpin 8s linear infinite;
+    filter: drop-shadow(0 0 20px rgba(212,175,55,0.4));
+  }
+
+  @keyframes crescentSpin {
+    0%, 100% { transform: rotate(-5deg) scale(1); }
+    50% { transform: rotate(5deg) scale(1.05); }
+  }
+
+  .start-tagline {
+    font-size: 0.9rem;
+    color: rgba(240,230,211,0.4);
+    margin-top: 20px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+  }
+
+  /* ====== CINEMATIC TRANSITION ====== */
+  #cinematicOverlay {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: #000;
+    z-index: 100;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 1.5s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  #cinematicOverlay.active {
+    opacity: 1;
+    visibility: visible;
+  }
+
+  .cinematic-moon {
+    width: 80px; height: 80px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 35%, #fdf6d8, #f5d67b, #d4af37);
+    box-shadow: 0 0 60px rgba(245,214,123,0.5), 0 0 120px rgba(245,214,123,0.2);
+    animation: cinematicMoonRise 3s ease-out forwards;
+    opacity: 0;
+  }
+
+  @keyframes cinematicMoonRise {
+    0% { opacity: 0; transform: translateY(60px) scale(0.5); }
+    50% { opacity: 1; transform: translateY(0) scale(1); }
+    100% { opacity: 0; transform: translateY(-30px) scale(1.3); }
+  }
+
+  /* ====== MESSAGE SCREEN ====== */
+  #messageScreen {
+    justify-content: center;
+    padding: 30px;
+  }
+
+  .message-container {
+    max-width: 600px;
+    width: 100%;
+    text-align: center;
+    min-height: 200px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .typewriter-line {
+    font-size: 1.35rem;
+    line-height: 1.9;
+    color: var(--white);
+    margin-bottom: 0;
+    opacity: 0;
+    transform: translateY(15px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+
+  .typewriter-line.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .typewriter-line.title-line {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.2rem;
+    font-weight: 700;
+    background: linear-gradient(135deg, var(--gold), var(--gold-light));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 10px;
+  }
+
+  body.urdu-mode .typewriter-line {
+    font-family: 'Noto Nastaliq Urdu', serif;
+    font-size: 1.4rem;
+    line-height: 2.4;
+  }
+
+  body.urdu-mode .typewriter-line.title-line {
+    font-family: 'Noto Nastaliq Urdu', serif;
+    font-size: 2rem;
+  }
+
+  .typewriter-cursor {
+    display: inline-block;
+    width: 2px;
+    height: 1.2em;
+    background: var(--gold);
+    margin-left: 2px;
+    animation: blink 0.8s step-end infinite;
+    vertical-align: text-bottom;
+  }
+
+  @keyframes blink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0; }
+  }
+
+  /* ====== SCRATCH CARD SCREEN ====== */
+  .scratch-section {
+    text-align: center;
+    max-width: 450px;
+    width: 100%;
+  }
+
+  .scratch-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem;
+    color: var(--gold-light);
+    margin-bottom: 28px;
+    animation: cardFloat 3s ease-in-out infinite;
+  }
+
+  body.urdu-mode .scratch-title {
+    font-family: 'Noto Nastaliq Urdu', serif;
+    font-size: 1.6rem;
+  }
+
+  .scratch-card-wrapper {
+    position: relative;
+    width: 320px;
+    height: 200px;
+    margin: 0 auto 24px;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow:
+      0 0 30px rgba(212,175,55,0.3),
+      0 0 60px rgba(212,175,55,0.1),
+      0 8px 32px rgba(0,0,0,0.3);
+    animation: cardFloat 4s ease-in-out infinite;
+    border: 2px solid rgba(212,175,55,0.4);
+  }
+
+  .scratch-reveal {
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    background: linear-gradient(135deg, var(--navy-light), #1a1f3d);
+    padding: 20px;
+    z-index: 1;
+  }
+
+  .scratch-reveal-text {
+    font-size: 1.15rem;
+    color: var(--gold-light);
+    text-align: center;
+    line-height: 1.7;
+    opacity: 0;
+    transition: opacity 0.5s ease;
+  }
+
+  body.urdu-mode .scratch-reveal-text {
+    font-family: 'Noto Nastaliq Urdu', serif;
+    font-size: 1.2rem;
+    line-height: 2.2;
+  }
+
+  .scratch-reveal-text.visible { opacity: 1; }
+
+  #scratchCanvas {
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    z-index: 2;
+    cursor: pointer;
+    border-radius: 18px;
+    touch-action: none;
+  }
+
+  .scratch-hint {
+    font-size: 0.85rem;
+    color: rgba(240,230,211,0.4);
+    margin-top: 12px;
+    letter-spacing: 1px;
+  }
+
+  /* ====== FINAL SCREEN ====== */
+  #finalScreen {
+    justify-content: center;
+  }
+
+  .final-emoji {
+    font-size: 3.5rem;
+    margin-bottom: 24px;
+    animation: heartBeat 1.5s ease-in-out infinite;
+  }
+
+  @keyframes heartBeat {
+    0%, 100% { transform: scale(1); }
+    15% { transform: scale(1.15); }
+    30% { transform: scale(1); }
+    45% { transform: scale(1.1); }
+    60% { transform: scale(1); }
+  }
+
+  .final-message {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.6rem;
+    color: var(--gold-light);
+    margin-bottom: 40px;
+    line-height: 1.8;
+  }
+
+  body.urdu-mode .final-message {
+    font-family: 'Noto Nastaliq Urdu', serif;
+    font-size: 1.7rem;
+    line-height: 2.4;
+  }
+
+  .final-footer {
+    font-size: 0.8rem;
+    color: rgba(240,230,211,0.25);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    position: absolute;
+    bottom: 30px;
+    left: 50%;
+    transform: translateX(-50%);
+    white-space: nowrap;
+  }
+
+  .final-footer span {
+    color: rgba(212,175,55,0.5);
+    font-weight: 600;
+  }
+
+  /* ====== PARTICLES ====== */
+  .particle {
+    position: fixed;
+    pointer-events: none;
+    z-index: 5;
+    border-radius: 50%;
+    animation: particleFall linear forwards;
+  }
+
+  @keyframes particleFall {
+    0% { opacity: 1; transform: translateY(0) rotate(0deg); }
+    100% { opacity: 0; transform: translateY(100vh) rotate(720deg); }
+  }
+
+  /* ====== RESPONSIVE ====== */
+  @media (max-width: 600px) {
+    .glass-card { padding: 32px 24px; border-radius: 20px; }
+    .lang-title { font-size: 1.6rem; }
+    .name-label { font-size: 1.4rem; }
+    body.urdu-mode .name-label { font-size: 1.5rem; }
+    .typewriter-line { font-size: 1.1rem; }
+    .typewriter-line.title-line { font-size: 1.7rem; }
+    body.urdu-mode .typewriter-line { font-size: 1.15rem; }
+    body.urdu-mode .typewriter-line.title-line { font-size: 1.6rem; }
+    .moon { width: 70px; height: 70px; top: 5%; right: 5%; }
+    .start-btn { padding: 16px 36px; font-size: 1.05rem; }
+    .scratch-card-wrapper { width: 280px; height: 175px; }
+    .scratch-title { font-size: 1.25rem; }
+    .final-message { font-size: 1.3rem; }
+    body.urdu-mode .final-message { font-size: 1.4rem; }
+  }
+
+  @media (max-width: 380px) {
+    .glass-card { padding: 24px 18px; }
+    .lang-title { font-size: 1.4rem; }
+    .scratch-card-wrapper { width: 250px; height: 160px; }
+  }
+
+  /* ====== UTILITY ====== */
+  .fade-up {
+    animation: fadeUp 0.8s ease-out forwards;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .shimmer {
+    background: linear-gradient(110deg, rgba(212,175,55,0) 30%, rgba(212,175,55,0.15) 50%, rgba(212,175,55,0) 70%);
+    background-size: 200% 100%;
+    animation: shimmer 3s linear infinite;
+  }
+
+  @keyframes shimmer {
+    0% { background-position: 200% 0; }
+    100% { background-position: -200% 0; }
+  }
+
+  .ornament-top, .ornament-bottom {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 1.2rem;
+    color: rgba(212,175,55,0.3);
+    letter-spacing: 8px;
+  }
+
+  .ornament-top { top: 14px; }
+  .ornament-bottom { bottom: 14px; }
+
+  .screen-transition {
+    transition: opacity 1s ease, visibility 1s ease;
+  }
+</style>
+</head>
+<body>
+
+<!-- Stars Canvas -->
+<canvas id="starsCanvas"></canvas>
+
+<!-- Moon -->
+<div class="moon" id="moon"></div>
+
+<!-- Cinematic Overlay -->
+<div id="cinematicOverlay">
+  <div class="cinematic-moon"></div>
+</div>
+
+<!-- SCREEN 1: Language Selection -->
+<div class="screen active" id="langScreen">
+  <div class="glass-card">
+    <div class="ornament-top">✦ ✦ ✦</div>
+    <div class="lang-title">Eid Blessings</div>
+    <div class="lang-subtitle">Choose your language</div>
+    <div class="lang-buttons">
+      <button class="lang-btn" onclick="selectLanguage('en')" id="btnEn">
+        <span class="flag">🇬🇧</span> English
+      </button>
+      <button class="lang-btn" onclick="selectLanguage('ur')" id="btnUr">
+        <span class="flag">🇵🇰</span> اردو
+      </button>
+    </div>
+    <div class="ornament-bottom">✦ ✦ ✦</div>
+  </div>
+</div>
+
+<!-- SCREEN 2: Name Input -->
+<div class="screen" id="nameScreen">
+  <div class="glass-card">
+    <div class="ornament-top">✦ ✦ ✦</div>
+    <div class="name-label" id="nameLabel"></div>
+    <div class="name-input-wrap">
+      <input type="text" class="name-input" id="nameInput" maxlength="30" autocomplete="off">
+    </div>
+    <button class="submit-btn" id="nameSubmitBtn" onclick="submitName()" disabled></button>
+    <div class="greeting-text" id="greetingText"></div>
+    <div class="ornament-bottom">✦ ✦ ✦</div>
+  </div>
+</div>
+
+<!-- SCREEN 3: Start Experience -->
+<div class="screen" id="startScreen">
+  <span class="start-crescent">🌙</span>
+  <button class="start-btn" id="startBtn" onclick="beginExperience()"></button>
+  <div class="start-tagline" id="startTagline"></div>
+</div>
+
+<!-- SCREEN 4: Message -->
+<div class="screen" id="messageScreen">
+  <div class="message-container" id="messageContainer"></div>
+</div>
+
+<!-- SCREEN 5: Scratch Card -->
+<div class="screen" id="scratchScreen">
+  <div class="scratch-section">
+    <div class="scratch-title" id="scratchTitle"></div>
+    <div class="scratch-card-wrapper">
+      <div class="scratch-reveal" id="scratchReveal">
+        <div class="scratch-reveal-text" id="scratchRevealText"></div>
+      </div>
+      <canvas id="scratchCanvas"></canvas>
+    </div>
+    <div class="scratch-hint" id="scratchHint"></div>
+  </div>
+</div>
+
+<!-- SCREEN 6: Final -->
+<div class="screen" id="finalScreen">
+  <div class="final-emoji">❤️</div>
+  <div class="final-message" id="finalMessage"></div>
+  <div class="final-footer">Developed by <span>Imran Af</span></div>
+</div>
+
+<script>
+// ====== STATE ======
+let lang = '';
+let userName = '';
+let currentScreen = 'langScreen';
+
+// ====== STARS ======
+const canvas = document.getElementById('starsCanvas');
+const ctx = canvas.getContext('2d');
+let stars = [];
+let starsVisible = true;
+
+function resizeCanvas() {
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+}
+
+function createStars() {
+  stars = [];
+  const count = Math.min(200, Math.floor((canvas.width * canvas.height) / 5000));
+  for (let i = 0; i < count; i++) {
+    stars.push({
+      x: Math.random() * canvas.width,
+      y: Math.random() * canvas.height,
+      radius: Math.random() * 1.8 + 0.3,
+      alpha: Math.random() * 0.8 + 0.2,
+      alphaSpeed: Math.random() * 0.008 + 0.002,
+      alphaDir: Math.random() > 0.5 ? 1 : -1,
+      speed: Math.random() * 0.15 + 0.02
+    });
+  }
+}
+
+function drawStars() {
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  if (!starsVisible) return;
+  stars.forEach(s => {
+    s.alpha += s.alphaSpeed * s.alphaDir;
+    if (s.alpha >= 1) { s.alpha = 1; s.alphaDir = -1; }
+    if (s.alpha <= 0.1) { s.alpha = 0.1; s.alphaDir = 1; }
+    s.y -= s.speed;
+    if (s.y < -5) { s.y = canvas.height + 5; s.x = Math.random() * canvas.width; }
+    ctx.beginPath();
+    ctx.arc(s.x, s.y, s.radius, 0, Math.PI * 2);
+    ctx.fillStyle = `rgba(245, 225, 180, ${s.alpha})`;
+    ctx.fill();
+    if (s.radius > 1.2) {
+      ctx.beginPath();
+      ctx.arc(s.x, s.y, s.radius * 2.5, 0, Math.PI * 2);
+      ctx.fillStyle = `rgba(245, 225, 180, ${s.alpha * 0.1})`;
+      ctx.fill();
+    }
+  });
+  requestAnimationFrame(drawStars);
+}
+
+resizeCanvas();
+createStars();
+drawStars();
+window.addEventListener('resize', () => { resizeCanvas(); createStars(); });
+
+// ====== SCREEN TRANSITIONS ======
+function showScreen(id, delay = 0) {
+  setTimeout(() => {
+    const prev = document.querySelector('.screen.active');
+    if (prev) {
+      prev.style.opacity = '0';
+      setTimeout(() => {
+        prev.classList.remove('active');
+        prev.style.opacity = '';
+        const next = document.getElementById(id);
+        next.classList.add('active');
+        currentScreen = id;
+      }, 800);
+    } else {
+      const next = document.getElementById(id);
+      next.classList.add('active');
+      currentScreen = id;
+    }
+  }, delay);
+}
+
+// ====== STEP 1: LANGUAGE ======
+function selectLanguage(selected) {
+  lang = selected;
+  document.querySelectorAll('.lang-btn').forEach(b => b.classList.remove('selected'));
+  const btn = selected === 'en' ? document.getElementById('btnEn') : document.getElementById('btnUr');
+  btn.classList.add('selected');
+
+  if (selected === 'ur') {
+    document.body.classList.add('urdu-mode');
+  } else {
+    document.body.classList.remove('urdu-mode');
+  }
+
+  // Set up name screen
+  const nameLabel = document.getElementById('nameLabel');
+  const nameInput = document.getElementById('nameInput');
+  const nameSubmitBtn = document.getElementById('nameSubmitBtn');
+
+  if (lang === 'en') {
+    nameLabel.textContent = 'What is your name?';
+    nameInput.placeholder = 'Enter your name…';
+    nameSubmitBtn.textContent = 'Continue';
+  } else {
+    nameLabel.textContent = 'آپ کا نام کیا ہے؟';
+    nameInput.placeholder = 'اپنا نام لکھیں…';
+    nameSubmitBtn.textContent = 'آگے بڑھیں';
+  }
+
+  setTimeout(() => {
+    showScreen('nameScreen');
+    setTimeout(() => {
+      document.getElementById('nameInput').focus();
+    }, 1200);
+  }, 600);
+}
+
+// ====== STEP 2: NAME INPUT ======
+document.getElementById('nameInput').addEventListener('input', (e) => {
+  const val = e.target.value.trim();
+  document.getElementById('nameSubmitBtn').disabled = val.length === 0;
+});
+
+document.getElementById('nameInput').addEventListener('keydown', (e) => {
+  if (e.key === 'Enter' && e.target.value.trim().length > 0) {
+    submitName();
+  }
+});
+
+function submitName() {
+  userName = document.getElementById('nameInput').value.trim();
+  if (!userName) return;
+
+  const greeting = document.getElementById('greetingText');
+  const btn = document.getElementById('nameSubmitBtn');
+  const input = document.getElementById('nameInput');
+
+  btn.style.display = 'none';
+  input.style.display = 'none';
+
+  if (lang === 'en') {
+    greeting.textContent = `Nice to meet you, ${userName} ❤️`;
+  } else {
+    greeting.textContent = `آپ سے مل کر خوشی ہوئی، ${userName} ❤️`;
+  }
+  greeting.classList.add('visible');
+
+  // Set up start screen
+  const startBtn = document.getElementById('startBtn');
+  const tagline = document.getElementById('startTagline');
+  if (lang === 'en') {
+    startBtn.textContent = 'Begin Eid Experience ✨';
+    tagline.textContent = 'A personal message for you';
+  } else {
+    startBtn.textContent = 'عید کا تجربہ شروع کریں ✨';
+    tagline.textContent = 'آپ کے لیے ایک خاص پیغام';
+  }
+
+  // Show moon
+  document.getElementById('moon').classList.add('visible');
+
+  setTimeout(() => showScreen('startScreen'), 2200);
+}
+
+// ====== STEP 3: BEGIN EXPERIENCE ======
+function beginExperience() {
+  const overlay = document.getElementById('cinematicOverlay');
+  overlay.classList.add('active');
+
+  // Hide start screen immediately
+  document.getElementById('startScreen').classList.remove('active');
+
+  setTimeout(() => {
+    overlay.classList.remove('active');
+    document.getElementById('messageScreen').classList.add('active');
+    currentScreen = 'messageScreen';
+    startTypewriter();
+  }, 3500);
+}
+
+// ====== STEP 4: TYPEWRITER ======
+function startTypewriter() {
+  const container = document.getElementById('messageContainer');
+  container.innerHTML = '';
+
+  let messages;
+  if (lang === 'en') {
+    messages = [
+      { text: `Eid Mubarak, ${userName} ❤️`, isTitle: true, pause: 1800 },
+      { text: `On this beautiful day, I wish you peace that stays beyond Eid, happiness that never fades, and moments that make you smile without reason ✨`, isTitle: false, pause: 2200 },
+      { text: `May your home always stay filled with laughter, love, and good food 🍽️`, isTitle: false, pause: 2000 },
+      { text: `And may your worries take a long Eid vacation 😄`, isTitle: false, pause: 1800 },
+      { text: `You deserve more happiness than you ask for, and more peace than you expect ❤️`, isTitle: false, pause: 0 }
+    ];
+  } else {
+    messages = [
+      { text: `عید مبارک، ${userName} ❤️`, isTitle: true, pause: 1800 },
+      { text: `اس خوبصورت دن پر دعا ہے کہ آپ کی زندگی میں سکون ہمیشہ رہے، خوشیاں کبھی کم نہ ہوں، اور ہر لمحہ آپ کے چہرے پر مسکراہٹ لائے ✨`, isTitle: false, pause: 2500 },
+      { text: `آپ کا گھر خوشیوں، محبت اور اچھے کھانوں سے ہمیشہ بھرا رہے 🍽️`, isTitle: false, pause: 2000 },
+      { text: `اور آپ کی پریشانیاں بھی کچھ دنوں کے لیے چھٹی پر چلی جائیں 😄`, isTitle: false, pause: 1800 },
+      { text: `اللہ آپ کو وہ خوشیاں دے جو آپ نے کبھی مانگی بھی نہ ہوں ❤️`, isTitle: false, pause: 0 }
+    ];
+  }
+
+  let msgIndex = 0;
+
+  function showNextMessage() {
+    if (msgIndex >= messages.length) {
+      // After all messages, transition to scratch card
+      setTimeout(() => {
+        setupScratchCard();
+        showScreen('scratchScreen');
+      }, 2500);
+      return;
+    }
+
+    const msg = messages[msgIndex];
+    const lineEl = document.createElement('div');
+    lineEl.className = 'typewriter-line' + (msg.isTitle ? ' title-line' : '');
+    container.appendChild(lineEl);
+
+    // Clear previous lines if more than 2 non-title lines visible
+    const allLines = container.querySelectorAll('.typewriter-line');
+    if (allLines.length > 3) {
+      const oldest = allLines[0];
+      oldest.style.opacity = '0';
+      oldest.style.transform = 'translateY(-10px)';
+      setTimeout(() => oldest.remove(), 600);
+    }
+
+    // Typewriter effect
+    let charIndex = 0;
+    const text = msg.text;
+    const speed = msg.isTitle ? 50 : 28;
+    lineEl.classList.add('visible');
+
+    const cursorSpan = document.createElement('span');
+    cursorSpan.className = 'typewriter-cursor';
+    lineEl.appendChild(cursorSpan);
+
+    function typeChar() {
+      if (charIndex < text.length) {
+        // Insert character before cursor
+        const charNode = document.createTextNode(text[charIndex]);
+        lineEl.insertBefore(charNode, cursorSpan);
+        charIndex++;
+        setTimeout(typeChar, speed);
+      } else {
+        // Done typing this line
+        setTimeout(() => {
+          cursorSpan.remove();
+        }, 400);
+        msgIndex++;
+        if (msg.pause > 0) {
+          setTimeout(showNextMessage, msg.pause);
+        } else {
+          // Last message, let it linger
+          setTimeout(showNextMessage, 100);
+        }
+      }
+    }
+
+    setTimeout(typeChar, 500);
+  }
+
+  showNextMessage();
+}
+
+// ====== STEP 5: SCRATCH CARD ======
+function setupScratchCard() {
+  const title = document.getElementById('scratchTitle');
+  const hint = document.getElementById('scratchHint');
+
+  if (lang === 'en') {
+    title.textContent = 'Scratch to reveal your Eid gift 🎁';
+    hint.textContent = '↑ Use your finger or mouse to scratch ↑';
+  } else {
+    title.textContent = 'اپنی عیدی دیکھنے کے لیے کھرچیں 🎁';
+    hint.textContent = '↑ انگلی یا ماؤس سے کھرچیں ↑';
+  }
+
+  const scratchCanvas = document.getElementById('scratchCanvas');
+  const wrapper = scratchCanvas.parentElement;
+  const rect = wrapper.getBoundingClientRect();
+
+  // Wait for layout
+  setTimeout(() => {
+    const w = wrapper.offsetWidth;
+    const h = wrapper.offsetHeight;
+    scratchCanvas.width = w;
+    scratchCanvas.height = h;
+
+    const sCtx = scratchCanvas.getContext('2d');
+
+    // Draw golden scratch surface
+    const gradient = sCtx.createLinearGradient(0, 0, w, h);
+    gradient.addColorStop(0, '#D4AF37');
+    gradient.addColorStop(0.3, '#F5D67B');
+    gradient.addColorStop(0.5, '#D4AF37');
+    gradient.addColorStop(0.7, '#c49b2f');
+    gradient.addColorStop(1, '#F5D67B');
+    sCtx.fillStyle = gradient;
+    sCtx.fillRect(0, 0, w, h);
+
+    // Add texture
+    for (let i = 0; i < 3000; i++) {
+      sCtx.fillStyle = `rgba(${Math.random()>0.5?255:180}, ${Math.random()>0.5?220:170}, ${Math.random()>0.5?100:50}, ${Math.random()*0.1})`;
+      sCtx.fillRect(Math.random()*w, Math.random()*h, 1, 1);
+    }
+
+    // Text on scratch surface
+    sCtx.fillStyle = 'rgba(100, 70, 0, 0.5)';
+    sCtx.font = 'bold 16px Inter, sans-serif';
+    sCtx.textAlign = 'center';
+    sCtx.textBaseline = 'middle';
+    const scratchLabel = lang === 'en' ? '🎁 SCRATCH HERE 🎁' : '🎁 یہاں کھرچیں 🎁';
+    sCtx.fillText(scratchLabel, w/2, h/2);
+
+    // Scratch logic
+    let isScratching = false;
+    let scratchPercent = 0;
+    let revealed = false;
+    let loadingShown = false;
+
+    function getPos(e) {
+      const r = scratchCanvas.getBoundingClientRect();
+      const touch = e.touches ? e.touches[0] : e;
+      return {
+        x: (touch.clientX - r.left) * (scratchCanvas.width / r.width),
+        y: (touch.clientY - r.top) * (scratchCanvas.height / r.height)
+      };
+    }
+
+    function scratch(pos) {
+      sCtx.globalCompositeOperation = 'destination-out';
+      sCtx.beginPath();
+      sCtx.arc(pos.x, pos.y, 22, 0, Math.PI * 2);
+      sCtx.fill();
+
+      // Additional scratches for natural feel
+      for (let i = 0; i < 3; i++) {
+        sCtx.beginPath();
+        sCtx.arc(pos.x + (Math.random()-0.5)*15, pos.y + (Math.random()-0.5)*15, 8 + Math.random()*8, 0, Math.PI * 2);
+        sCtx.fill();
+      }
+      sCtx.globalCompositeOperation = 'source-over';
+      checkScratchProgress();
+    }
+
+    function checkScratchProgress() {
+      const imageData = sCtx.getImageData(0, 0, scratchCanvas.width, scratchCanvas.height);
+      const pixels = imageData.data;
+      let transparent = 0;
+      const total = pixels.length / 4;
+      for (let i = 3; i < pixels.length; i += 16) { // Sample every 4th pixel for performance
+        if (pixels[i] === 0) transparent++;
+      }
+      scratchPercent = (transparent / (total / 4)) * 100;
+
+      const revealText = document.getElementById('scratchRevealText');
+
+      if (scratchPercent > 15 && !loadingShown) {
+        loadingShown = true;
+        if (lang === 'en') {
+          revealText.innerHTML = 'Loading Eidi… 💸';
+        } else {
+          revealText.innerHTML = 'عیدی لوڈ ہو رہی ہے… 💸';
+        }
+        revealText.classList.add('visible');
+      }
+
+      if (scratchPercent > 45 && !revealed) {
+        revealed = true;
+        // Clear canvas completely
+        setTimeout(() => {
+          sCtx.clearRect(0, 0, scratchCanvas.width, scratchCanvas.height);
+          scratchCanvas.style.display = 'none';
+
+          // Show joke
+          setTimeout(() => {
+            if (lang === 'en') {
+              revealText.innerHTML = `Not working? 🤔<br><br><span style="font-size:0.95rem;color:rgba(240,230,211,0.7)">Strange… it worked perfectly when I tested it 😌</span>`;
+            } else {
+              revealText.innerHTML = `کام نہیں کر رہا؟ 🤔<br><br><span style="font-size:0.95rem;color:rgba(240,230,211,0.7)">عجیب بات ہے… میرے وقت پر تو کام کر رہا تھا 😌</span>`;
+            }
+
+            // Transition to final screen
+            setTimeout(() => {
+              setupFinalScreen();
+              showScreen('finalScreen');
+              spawnParticles();
+            }, 4500);
+          }, 800);
+        }, 300);
+      }
+    }
+
+    // Mouse events
+    scratchCanvas.addEventListener('mousedown', (e) => { isScratching = true; scratch(getPos(e)); });
+    scratchCanvas.addEventListener('mousemove', (e) => { if (isScratching) scratch(getPos(e)); });
+    scratchCanvas.addEventListener('mouseup', () => { isScratching = false; });
+    scratchCanvas.addEventListener('mouseleave', () => { isScratching = false; });
+
+    // Touch events
+    scratchCanvas.addEventListener('touchstart', (e) => { e.preventDefault(); isScratching = true; scratch(getPos(e)); });
+    scratchCanvas.addEventListener('touchmove', (e) => { e.preventDefault(); if (isScratching) scratch(getPos(e)); });
+    scratchCanvas.addEventListener('touchend', () => { isScratching = false; });
+  }, 300);
+}
+
+// ====== STEP 6: FINAL SCREEN ======
+function setupFinalScreen() {
+  const msg = document.getElementById('finalMessage');
+  if (lang === 'en') {
+    msg.textContent = 'Made with love for your Eid ❤️';
+  } else {
+    msg.textContent = 'آپ کی عید کے لیے محبت کے ساتھ ❤️';
+  }
+}
+
+// ====== PARTICLES ======
+function spawnParticles() {
+  const colors = ['#D4AF37', '#F5D67B', '#fff', '#ffd700', '#c49b2f'];
+  const shapes = ['✦', '✧', '⭐', '✨', '🌙', '💫'];
+
+  for (let i = 0; i < 40; i++) {
+    setTimeout(() => {
+      const p = document.createElement('div');
+      p.className = 'particle';
+      p.textContent = shapes[Math.floor(Math.random() * shapes.length)];
+      p.style.left = Math.random() * 100 + 'vw';
+      p.style.top = '-20px';
+      p.style.fontSize = (Math.random() * 16 + 8) + 'px';
+      p.style.animationDuration = (Math.random() * 4 + 3) + 's';
+      p.style.color = colors[Math.floor(Math.random() * colors.length)];
+      document.body.appendChild(p);
+      setTimeout(() => p.remove(), 7000);
+    }, i * 150);
+  }
+}
+</script>
+</body>
+</html>
